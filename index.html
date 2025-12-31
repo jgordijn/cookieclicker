@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Clicker - Christmas Edition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Snowfall Effect -->
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+    </div>
+
+    <!-- Header -->
+    <header class="game-header text-center py-4">
+        <div class="container">
+            <h1 class="game-title">
+                <span class="title-icon">🎄</span>
+                Cookie Clicker
+                <span class="title-icon">🎄</span>
+            </h1>
+            <p class="subtitle">Christmas Edition</p>
+        </div>
+    </header>
+
+    <!-- Main Game Area -->
+    <main class="container-fluid">
+        <div class="row g-0 game-container">
+            
+            <!-- Left Panel - Cookie Area -->
+            <div class="col-lg-4 cookie-panel">
+                <div class="panel-content text-center">
+                    <!-- Score Display -->
+                    <div class="score-display">
+                        <div class="cookie-count">
+                            <span id="cookieCount">1,234,567</span>
+                            <span class="cookies-label">cookies</span>
+                        </div>
+                        <div class="cps-display">
+                            <span class="cps-icon">⏱</span>
+                            <span id="cps">1,234</span> per second
+                        </div>
+                    </div>
+
+                    <!-- The Cookie -->
+                    <div class="cookie-wrapper">
+                        <div class="cookie-glow"></div>
+                        <button class="cookie-button" id="mainCookie" aria-label="Click the cookie">
+                            <div class="cookie">
+                                <div class="cookie-face">🍪</div>
+                                <div class="santa-hat">🎅</div>
+                            </div>
+                        </button>
+                        <div class="click-particles" id="clickParticles"></div>
+                    </div>
+
+                    <!-- Multiplier Display -->
+                    <div class="multiplier-display">
+                        <span class="multiplier-label">Click Power:</span>
+                        <span class="multiplier-value" id="clickPower">+1</span>
+                    </div>
+
+                    <!-- Golden Cookie (Special Event) -->
+                    <div class="golden-cookie-container">
+                        <button class="golden-cookie" id="goldenCookie" style="display: none;">
+                            <span class="golden-cookie-icon">⭐</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel - Upgrades -->
+            <div class="col-lg-4 upgrades-panel">
+                <div class="panel-content">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="panel-icon">🎁</span>
+                            Upgrades
+                        </h2>
+                    </div>
+                    
+                    <div class="upgrades-list">
+                        <!-- Upgrade Item 1 -->
+                        <div class="upgrade-card available">
+                            <div class="upgrade-icon">👆</div>
+                            <div class="upgrade-info">
+                                <h3 class="upgrade-name">Reinforced Index Finger</h3>
+                                <p class="upgrade-desc">+1 cookie per click</p>
+                            </div>
+                            <div class="upgrade-price">
+                                <span class="price-icon">🍪</span>
+                                <span class="price-value">100</span>
+                            </div>
+                        </div>
+
+                        <!-- Upgrade Item 2 -->
+                        <div class="upgrade-card available">
+                            <div class="upgrade-icon">🖱️</div>
+                            <div class="upgrade-info">
+                                <h3 class="upgrade-name">Carpal Tunnel Prevention</h3>
+                                <p class="upgrade-desc">2x click power</p>
+                            </div>
+                            <div class="upgrade-price">
+                                <span class="price-icon">🍪</span>
+                                <span class="price-value">500</span>
+                            </div>
+                        </div>
+
+                        <!-- Upgrade Item 3 -->
+                        <div class="upgrade-card locked">
+                            <div class="upgrade-icon">📧</div>
+                            <div class="upgrade-info">
+                                <h3 class="upgrade-name">Forwards from Grandma</h3>
+                                <p class="upgrade-desc">Grandmas are 2x as efficient</p>
+                            </div>
+                            <div class="upgrade-price">
+                                <span class="price-icon">🔒</span>
+                                <span class="price-value">1,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Upgrade Item 4 -->
+                        <div class="upgrade-card locked">
+                            <div class="upgrade-icon">🥖</div>
+                            <div class="upgrade-info">
+                                <h3 class="upgrade-name">Steel-plated Rolling Pins</h3>
+                                <p class="upgrade-desc">Grandmas are 2x as efficient</p>
+                            </div>
+                            <div class="upgrade-price">
+                                <span class="price-icon">🔒</span>
+                                <span class="price-value">5,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Upgrade Item 5 -->
+                        <div class="upgrade-card locked">
+                            <div class="upgrade-icon">🌾</div>
+                            <div class="upgrade-info">
+                                <h3 class="upgrade-name">Cheap Farming Tools</h3>
+                                <p class="upgrade-desc">Bakeries are 2x as efficient</p>
+                            </div>
+                            <div class="upgrade-price">
+                                <span class="price-icon">🔒</span>
+                                <span class="price-value">11,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Autoclickers -->
+            <div class="col-lg-4 autoclickers-panel">
+                <div class="panel-content">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="panel-icon">🏭</span>
+                            Buildings
+                        </h2>
+                    </div>
+                    
+                    <div class="autoclickers-list">
+                        <!-- Autoclicker 1 -->
+                        <div class="autoclicker-card available">
+                            <div class="autoclicker-icon">👆</div>
+                            <div class="autoclicker-info">
+                                <h3 class="autoclicker-name">Cursor</h3>
+                                <p class="autoclicker-stats">
+                                    <span class="owned">Owned: <strong>12</strong></span>
+                                    <span class="production">+1.2/s</span>
+                                </p>
+                            </div>
+                            <div class="autoclicker-buy">
+                                <span class="buy-price">🍪 23</span>
+                            </div>
+                        </div>
+
+                        <!-- Autoclicker 2 -->
+                        <div class="autoclicker-card available">
+                            <div class="autoclicker-icon">👵</div>
+                            <div class="autoclicker-info">
+                                <h3 class="autoclicker-name">Grandma</h3>
+                                <p class="autoclicker-stats">
+                                    <span class="owned">Owned: <strong>8</strong></span>
+                                    <span class="production">+8/s</span>
+                                </p>
+                            </div>
+                            <div class="autoclicker-buy">
+                                <span class="buy-price">🍪 245</span>
+                            </div>
+                        </div>
+
+                        <!-- Autoclicker 3 -->
+                        <div class="autoclicker-card available">
+                            <div class="autoclicker-icon">🥐</div>
+                            <div class="autoclicker-info">
+                                <h3 class="autoclicker-name">Bakery</h3>
+                                <p class="autoclicker-stats">
+                                    <span class="owned">Owned: <strong>5</strong></span>
+                                    <span class="production">+40/s</span>
+                                </p>
+                            </div>
+                            <div class="autoclicker-buy">
+                                <span class="buy-price">🍪 2,156</span>
+                            </div>
+                        </div>
+
+                        <!-- Autoclicker 4 -->
+                        <div class="autoclicker-card">
+                            <div class="autoclicker-icon">⛏️</div>
+                            <div class="autoclicker-info">
+                                <h3 class="autoclicker-name">Mine</h3>
+                                <p class="autoclicker-stats">
+                                    <span class="owned">Owned: <strong>2</strong></span>
+                                    <span class="production">+94/s</span>
+                                </p>
+                            </div>
+                            <div class="autoclicker-buy">
+                                <span class="buy-price">🍪 15,870</span>
+                            </div>
+                        </div>
+
+                        <!-- Autoclicker 5 -->
+                        <div class="autoclicker-card locked">
+                            <div class="autoclicker-icon">🏭</div>
+                            <div class="autoclicker-info">
+                                <h3 class="autoclicker-name">Factory</h3>
+                                <p class="autoclicker-stats">
+                                    <span class="owned">Owned: <strong>0</strong></span>
+                                    <span class="production">+260/s</span>
+                                </p>
+                            </div>
+                            <div class="autoclicker-buy">
+                                <span class="buy-price">🍪 130,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Autoclicker 6 -->
+                        <div class="autoclicker-card locked">
+                            <div class="autoclicker-icon">🏦</div>
+                            <div class="autoclicker-info">
+                                <h3 class="autoclicker-name">Bank</h3>
+                                <p class="autoclicker-stats">
+                                    <span class="owned">Owned: <strong>0</strong></span>
+                                    <span class="production">+1,400/s</span>
+                                </p>
+                            </div>
+                            <div class="autoclicker-buy">
+                                <span class="buy-price">🍪 1.4M</span>
+                            </div>
+                        </div>
+
+                        <!-- Autoclicker 7 -->
+                        <div class="autoclicker-card locked">
+                            <div class="autoclicker-icon">🛕</div>
+                            <div class="autoclicker-info">
+                                <h3 class="autoclicker-name">Temple</h3>
+                                <p class="autoclicker-stats">
+                                    <span class="owned">Owned: <strong>0</strong></span>
+                                    <span class="production">+7,800/s</span>
+                                </p>
+                            </div>
+                            <div class="autoclicker-buy">
+                                <span class="buy-price">🍪 20M</span>
+                            </div>
+                        </div>
+
+                        <!-- Autoclicker 8 -->
+                        <div class="autoclicker-card locked">
+                            <div class="autoclicker-icon">🧙</div>
+                            <div class="autoclicker-info">
+                                <h3 class="autoclicker-name">Wizard Tower</h3>
+                                <p class="autoclicker-stats">
+                                    <span class="owned">Owned: <strong>0</strong></span>
+                                    <span class="production">+44,000/s</span>
+                                </p>
+                            </div>
+                            <div class="autoclicker-buy">
+                                <span class="buy-price">🍪 330M</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="game-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="theme-switcher">
+                    <span class="theme-label">Theme:</span>
+                    <button class="theme-btn active" data-theme="christmas">🎄 Christmas</button>
+                    <button class="theme-btn" data-theme="dark">🌙 Dark</button>
+                    <button class="theme-btn locked" data-theme="golden">⭐ Golden</button>
+                </div>
+                <div class="save-controls">
+                    <button class="btn-save">💾 Save</button>
+                    <button class="btn-reset">🔄 Reset</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Christmas Lights Decoration -->
+    <div class="christmas-lights top-lights">
+        <span class="light red"></span>
+        <span class="light yellow"></span>
+        <span class="light green"></span>
+        <span class="light blue"></span>
+        <span class="light red"></span>
+        <span class="light yellow"></span>
+        <span class="light green"></span>
+        <span class="light blue"></span>
+        <span class="light red"></span>
+        <span class="light yellow"></span>
+        <span class="light green"></span>
+        <span class="light blue"></span>
+        <span class="light red"></span>
+        <span class="light yellow"></span>
+        <span class="light green"></span>
+        <span class="light blue"></span>
+        <span class="light red"></span>
+        <span class="light yellow"></span>
+        <span class="light green"></span>
+        <span class="light blue"></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js" type="module"></script>
+</body>
+</html>

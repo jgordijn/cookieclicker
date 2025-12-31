@@ -1,0 +1,913 @@
+/* =========================================
+   Cookie Clicker - Christmas Edition
+   Festive Theme Styles
+   ========================================= */
+
+:root {
+    /* Christmas Color Palette */
+    --christmas-red: #c41e3a;
+    --christmas-red-dark: #8b0000;
+    --christmas-green: #228b22;
+    --christmas-green-dark: #165b16;
+    --christmas-gold: #ffd700;
+    --christmas-gold-dark: #daa520;
+    --snow-white: #fffafa;
+    --ice-blue: #e0f7fa;
+    --midnight-blue: #1a237e;
+    
+    /* UI Colors */
+    --bg-primary: linear-gradient(135deg, #1a3a52 0%, #0d1b2a 50%, #1a0a2e 100%);
+    --bg-panel: rgba(255, 255, 255, 0.08);
+    --bg-card: rgba(255, 255, 255, 0.12);
+    --bg-card-hover: rgba(255, 255, 255, 0.18);
+    --text-primary: #ffffff;
+    --text-secondary: #b0bec5;
+    --text-accent: var(--christmas-gold);
+    
+    /* Spacing */
+    --panel-padding: 1.5rem;
+    --card-padding: 1rem;
+    --border-radius: 16px;
+    --border-radius-sm: 10px;
+    
+    /* Animations */
+    --bounce-duration: 3s;
+    --glow-duration: 2s;
+}
+
+/* =========================================
+   Base Styles
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =========================================
+   Snowfall Animation
+   ========================================= */
+
+.snowflakes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10%;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    animation: snowfall linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 5%; animation-duration: 8s; animation-delay: 0s; font-size: 1.2rem; }
+.snowflake:nth-child(2) { left: 15%; animation-duration: 12s; animation-delay: 1s; font-size: 1.8rem; }
+.snowflake:nth-child(3) { left: 25%; animation-duration: 10s; animation-delay: 2s; font-size: 1rem; }
+.snowflake:nth-child(4) { left: 35%; animation-duration: 14s; animation-delay: 0.5s; font-size: 1.5rem; }
+.snowflake:nth-child(5) { left: 45%; animation-duration: 9s; animation-delay: 3s; font-size: 1.3rem; }
+.snowflake:nth-child(6) { left: 55%; animation-duration: 11s; animation-delay: 1.5s; font-size: 1.7rem; }
+.snowflake:nth-child(7) { left: 65%; animation-duration: 13s; animation-delay: 2.5s; font-size: 1.1rem; }
+.snowflake:nth-child(8) { left: 75%; animation-duration: 8s; animation-delay: 4s; font-size: 1.6rem; }
+.snowflake:nth-child(9) { left: 85%; animation-duration: 10s; animation-delay: 0s; font-size: 1.4rem; }
+.snowflake:nth-child(10) { left: 92%; animation-duration: 15s; animation-delay: 2s; font-size: 1.2rem; }
+.snowflake:nth-child(11) { left: 10%; animation-duration: 11s; animation-delay: 3.5s; font-size: 1.9rem; }
+.snowflake:nth-child(12) { left: 50%; animation-duration: 9s; animation-delay: 1s; font-size: 1rem; }
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.3;
+    }
+}
+
+/* =========================================
+   Christmas Lights
+   ========================================= */
+
+.christmas-lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 10px;
+    z-index: 999;
+    pointer-events: none;
+}
+
+.light {
+    width: 15px;
+    height: 25px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: relative;
+    animation: twinkle 1s ease-in-out infinite alternate;
+}
+
+.light::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 8px;
+    background: #333;
+    border-radius: 2px 2px 0 0;
+}
+
+.light.red { background: #ff4444; box-shadow: 0 5px 20px #ff4444; animation-delay: 0s; }
+.light.yellow { background: #ffdd44; box-shadow: 0 5px 20px #ffdd44; animation-delay: 0.2s; }
+.light.green { background: #44ff44; box-shadow: 0 5px 20px #44ff44; animation-delay: 0.4s; }
+.light.blue { background: #4444ff; box-shadow: 0 5px 20px #4444ff; animation-delay: 0.6s; }
+
+@keyframes twinkle {
+    0% { opacity: 0.6; filter: brightness(0.8); }
+    100% { opacity: 1; filter: brightness(1.3); }
+}
+
+/* =========================================
+   Header
+   ========================================= */
+
+.game-header {
+    background: linear-gradient(180deg, rgba(196, 30, 58, 0.3) 0%, transparent 100%);
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    position: relative;
+    z-index: 10;
+    padding-top: 50px !important;
+}
+
+.game-title {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--snow-white);
+    text-shadow: 
+        0 0 10px var(--christmas-gold),
+        0 0 20px var(--christmas-gold),
+        0 0 30px var(--christmas-red),
+        3px 3px 0 var(--christmas-red-dark);
+    margin-bottom: 0.5rem;
+}
+
+.title-icon {
+    display: inline-block;
+    animation: sway 2s ease-in-out infinite;
+}
+
+.title-icon:last-child {
+    animation-delay: 1s;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.subtitle {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 1.5rem;
+    color: var(--christmas-gold);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   Game Container
+   ========================================= */
+
+.game-container {
+    min-height: calc(100vh - 200px);
+}
+
+/* =========================================
+   Cookie Panel (Left)
+   ========================================= */
+
+.cookie-panel {
+    background: linear-gradient(180deg, 
+        rgba(196, 30, 58, 0.15) 0%, 
+        rgba(34, 139, 34, 0.1) 100%);
+    border-right: 1px solid rgba(255, 215, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+}
+
+.cookie-panel .panel-content {
+    padding: var(--panel-padding);
+    width: 100%;
+}
+
+/* Score Display */
+.score-display {
+    margin-bottom: 2rem;
+}
+
+.cookie-count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cookie-count span:first-child {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--christmas-gold);
+    text-shadow: 
+        0 0 20px rgba(255, 215, 0, 0.6),
+        2px 2px 0 var(--christmas-red-dark);
+    line-height: 1;
+}
+
+.cookies-label {
+    font-size: 1.5rem !important;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-top: 0.5rem;
+}
+
+.cps-display {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+    display: inline-block;
+}
+
+.cps-icon {
+    margin-right: 0.5rem;
+}
+
+/* Cookie Button */
+.cookie-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.cookie-glow {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, 
+        rgba(255, 215, 0, 0.4) 0%, 
+        rgba(196, 30, 58, 0.2) 50%, 
+        transparent 70%);
+    border-radius: 50%;
+    animation: pulse-glow var(--glow-duration) ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+}
+
+.cookie-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.1s ease;
+    animation: bounce var(--bounce-duration) ease-in-out infinite;
+}
+
+.cookie-button:hover {
+    animation: bounce-fast 2s ease-in-out infinite;
+}
+
+.cookie-button:active {
+    transform: scale(0.95);
+    animation: none;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-12px) scale(1.02);
+    }
+}
+
+@keyframes bounce-fast {
+    0%, 100% {
+        transform: translateY(0) scale(1.03);
+    }
+    50% {
+        transform: translateY(-8px) scale(1.05);
+    }
+}
+
+.cookie {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cookie-face {
+    font-size: 180px;
+    filter: drop-shadow(0 10px 30px rgba(139, 69, 19, 0.6));
+    transition: filter 0.2s ease;
+}
+
+.cookie-button:hover .cookie-face {
+    filter: drop-shadow(0 15px 40px rgba(255, 215, 0, 0.8));
+}
+
+.santa-hat {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 60px;
+    animation: hat-wobble 3s ease-in-out infinite;
+}
+
+@keyframes hat-wobble {
+    0%, 100% { transform: translateX(-50%) rotate(-5deg); }
+    50% { transform: translateX(-50%) rotate(5deg); }
+}
+
+/* Multiplier Display */
+.multiplier-display {
+    background: linear-gradient(135deg, var(--christmas-green) 0%, var(--christmas-green-dark) 100%);
+    padding: 0.75rem 2rem;
+    border-radius: 30px;
+    display: inline-block;
+    box-shadow: 
+        0 4px 15px rgba(34, 139, 34, 0.4),
+        inset 0 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+.multiplier-label {
+    color: rgba(255, 255, 255, 0.8);
+    margin-right: 0.5rem;
+}
+
+.multiplier-value {
+    font-weight: 700;
+    color: var(--christmas-gold);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Golden Cookie */
+.golden-cookie-container {
+    position: fixed;
+    top: 50%;
+    left: 20%;
+    z-index: 100;
+}
+
+.golden-cookie {
+    background: none;
+    border: none;
+    cursor: pointer;
+    animation: float 2s ease-in-out infinite, sparkle 0.5s ease-in-out infinite alternate;
+}
+
+.golden-cookie-icon {
+    font-size: 80px;
+    filter: drop-shadow(0 0 20px gold);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+@keyframes sparkle {
+    0% { filter: drop-shadow(0 0 20px gold) brightness(1); }
+    100% { filter: drop-shadow(0 0 40px gold) brightness(1.3); }
+}
+
+/* =========================================
+   Upgrades Panel (Center)
+   ========================================= */
+
+.upgrades-panel {
+    background: var(--bg-panel);
+    border-right: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.upgrades-panel .panel-content {
+    padding: var(--panel-padding);
+    height: 100%;
+}
+
+.panel-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.panel-title {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 1.8rem;
+    color: var(--snow-white);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.panel-icon {
+    font-size: 2rem;
+}
+
+.upgrades-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: calc(100vh - 300px);
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+/* Scrollbar Styling */
+.upgrades-list::-webkit-scrollbar,
+.autoclickers-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.upgrades-list::-webkit-scrollbar-track,
+.autoclickers-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.upgrades-list::-webkit-scrollbar-thumb,
+.autoclickers-list::-webkit-scrollbar-thumb {
+    background: var(--christmas-gold);
+    border-radius: 10px;
+}
+
+/* Upgrade Cards */
+.upgrade-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius-sm);
+    padding: var(--card-padding);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.upgrade-card:hover {
+    background: var(--bg-card-hover);
+    transform: translateX(5px);
+}
+
+.upgrade-card.available {
+    border-color: rgba(34, 139, 34, 0.5);
+    box-shadow: 0 0 15px rgba(34, 139, 34, 0.2);
+}
+
+.upgrade-card.available:hover {
+    border-color: var(--christmas-green);
+    box-shadow: 0 0 25px rgba(34, 139, 34, 0.4);
+}
+
+.upgrade-card.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.upgrade-card.locked:hover {
+    transform: none;
+}
+
+.upgrade-icon {
+    font-size: 2.5rem;
+    width: 50px;
+    text-align: center;
+}
+
+.upgrade-info {
+    flex: 1;
+}
+
+.upgrade-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.upgrade-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.upgrade-price {
+    background: linear-gradient(135deg, var(--christmas-red) 0%, var(--christmas-red-dark) 100%);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(196, 30, 58, 0.3);
+}
+
+.price-icon {
+    font-size: 1.2rem;
+}
+
+.price-value {
+    color: var(--snow-white);
+}
+
+/* =========================================
+   Autoclickers Panel (Right)
+   ========================================= */
+
+.autoclickers-panel {
+    background: linear-gradient(180deg, 
+        rgba(34, 139, 34, 0.1) 0%, 
+        rgba(196, 30, 58, 0.15) 100%);
+}
+
+.autoclickers-panel .panel-content {
+    padding: var(--panel-padding);
+    height: 100%;
+}
+
+.autoclickers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: calc(100vh - 300px);
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+/* Autoclicker Cards */
+.autoclicker-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius-sm);
+    padding: var(--card-padding);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.autoclicker-card:hover {
+    background: var(--bg-card-hover);
+    transform: translateX(-5px);
+}
+
+.autoclicker-card.available {
+    border-color: rgba(255, 215, 0, 0.5);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+}
+
+.autoclicker-card.available:hover {
+    border-color: var(--christmas-gold);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+}
+
+.autoclicker-card.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.autoclicker-card.locked:hover {
+    transform: none;
+}
+
+.autoclicker-icon {
+    font-size: 2.5rem;
+    width: 50px;
+    text-align: center;
+}
+
+.autoclicker-info {
+    flex: 1;
+}
+
+.autoclicker-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.autoclicker-stats {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0;
+    display: flex;
+    gap: 1rem;
+}
+
+.autoclicker-stats .production {
+    color: var(--christmas-green);
+    font-weight: 600;
+}
+
+.autoclicker-buy {
+    background: linear-gradient(135deg, var(--christmas-gold) 0%, var(--christmas-gold-dark) 100%);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    color: #333;
+    box-shadow: 0 3px 10px rgba(255, 215, 0, 0.3);
+}
+
+.buy-price {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+
+.game-footer {
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 2px solid rgba(255, 215, 0, 0.3);
+    padding: 1rem 0;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.theme-label {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.theme-btn {
+    background: var(--bg-card);
+    border: 2px solid transparent;
+    color: var(--text-primary);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.theme-btn:hover {
+    background: var(--bg-card-hover);
+}
+
+.theme-btn.active {
+    border-color: var(--christmas-gold);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.theme-btn.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.save-controls {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn-save,
+.btn-reset {
+    background: linear-gradient(135deg, var(--christmas-green) 0%, var(--christmas-green-dark) 100%);
+    border: none;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(34, 139, 34, 0.3);
+}
+
+.btn-reset {
+    background: linear-gradient(135deg, var(--christmas-red) 0%, var(--christmas-red-dark) 100%);
+    box-shadow: 0 3px 10px rgba(196, 30, 58, 0.3);
+}
+
+.btn-save:hover,
+.btn-reset:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   Click Particles
+   ========================================= */
+
+.click-particle {
+    position: absolute;
+    pointer-events: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--christmas-gold);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    animation: particle-fly 1s ease-out forwards;
+    z-index: 100;
+}
+
+@keyframes particle-fly {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(0.5);
+    }
+}
+
+/* =========================================
+   Responsive Design
+   ========================================= */
+
+@media (max-width: 991px) {
+    .game-container {
+        flex-direction: column;
+    }
+    
+    .cookie-panel,
+    .upgrades-panel,
+    .autoclickers-panel {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    }
+    
+    .cookie-panel {
+        min-height: 400px;
+    }
+    
+    .upgrades-list,
+    .autoclickers-list {
+        max-height: 300px;
+    }
+    
+    .game-title {
+        font-size: 2.5rem;
+    }
+    
+    .cookie {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .cookie-face {
+        font-size: 150px;
+    }
+}
+
+@media (max-width: 576px) {
+    .game-title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .cookie-count span:first-child {
+        font-size: 2.5rem;
+    }
+    
+    .cookie {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .cookie-face {
+        font-size: 120px;
+    }
+    
+    .santa-hat {
+        font-size: 45px;
+        top: -25px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .theme-switcher {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .christmas-lights .light {
+        width: 10px;
+        height: 18px;
+    }
+}
+
+/* =========================================
+   Bonus Holiday Effects
+   ========================================= */
+
+/* Frost border effect on panels */
+.cookie-panel::before,
+.upgrades-panel::before,
+.autoclickers-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.5), 
+        transparent);
+    animation: frost-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes frost-shimmer {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+}
+
+/* Festive glow on available items */
+.upgrade-card.available::after,
+.autoclicker-card.available::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, 
+        var(--christmas-red), 
+        var(--christmas-green), 
+        var(--christmas-gold));
+    border-radius: var(--border-radius-sm);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.upgrade-card.available:hover::after,
+.autoclicker-card.available:hover::after {
+    opacity: 0.3;
+}
+
+/* Make cards position relative for pseudo-elements */
+.upgrade-card,
+.autoclicker-card {
+    position: relative;
+}
