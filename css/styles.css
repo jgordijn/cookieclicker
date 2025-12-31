@@ -52,6 +52,8 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
 /* =========================================
@@ -200,7 +202,14 @@ body {
    ========================================= */
 
 .game-container {
-    min-height: calc(100vh - 200px);
+    flex: 1;
+    min-height: 0;
+}
+
+main.container-fluid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 /* =========================================
@@ -215,7 +224,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 500px;
 }
 
 .cookie-panel .panel-content {
@@ -641,8 +649,29 @@ body {
 }
 
 .autoclicker-stats .production {
+    color: var(--text-secondary);
+}
+
+.autoclicker-stats .production-total {
     color: var(--christmas-green);
     font-weight: 600;
+}
+
+.autoclicker-gain {
+    font-size: 0.8rem;
+    color: var(--christmas-gold);
+    margin: 0.25rem 0 0 0;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.autoclicker-gain .gain-label {
+    color: var(--text-secondary);
+}
+
+.autoclicker-gain .gain-value {
+    color: var(--christmas-gold);
+    font-weight: 700;
 }
 
 .autoclicker-buy {
@@ -668,8 +697,10 @@ body {
     background: rgba(0, 0, 0, 0.3);
     border-top: 2px solid rgba(255, 215, 0, 0.3);
     padding: 1rem 0;
-    position: relative;
+    position: sticky;
+    bottom: 0;
     z-index: 10;
+    flex-shrink: 0;
 }
 
 .footer-content {
@@ -910,4 +941,162 @@ body {
 .upgrade-card,
 .autoclicker-card {
     position: relative;
+}
+
+/* =========================================
+   Owned Upgrade Styles
+   ========================================= */
+
+.upgrade-card.owned {
+    opacity: 0.7;
+    cursor: default;
+    background: rgba(34, 139, 34, 0.2);
+    border-color: rgba(34, 139, 34, 0.5);
+}
+
+.upgrade-card.owned:hover {
+    transform: none;
+}
+
+.upgrade-price.owned-indicator {
+    background: linear-gradient(135deg, var(--christmas-green) 0%, var(--christmas-green-dark) 100%);
+    color: white;
+}
+
+.owned-check {
+    font-size: 1.2rem;
+    margin-right: 0.25rem;
+}
+
+/* =========================================
+   Theme Styles
+   ========================================= */
+
+/* Dark Theme */
+body.theme-dark {
+    --bg-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    --bg-panel: rgba(255, 255, 255, 0.05);
+    --bg-card: rgba(255, 255, 255, 0.08);
+    --bg-card-hover: rgba(255, 255, 255, 0.12);
+    --text-primary: #eaeaea;
+    --text-secondary: #a0a0a0;
+    --text-accent: #7b68ee;
+}
+
+body.theme-dark .game-header {
+    background: linear-gradient(180deg, rgba(123, 104, 238, 0.3) 0%, transparent 100%);
+}
+
+body.theme-dark .game-title {
+    text-shadow: 
+        0 0 10px #7b68ee,
+        0 0 20px #7b68ee,
+        0 0 30px #9370db,
+        3px 3px 0 #4b0082;
+}
+
+body.theme-dark .subtitle {
+    color: #9370db;
+}
+
+body.theme-dark .snowflake {
+    color: rgba(147, 112, 219, 0.6);
+}
+
+body.theme-dark .christmas-lights {
+    display: none;
+}
+
+/* Golden Theme */
+body.theme-golden {
+    --bg-primary: linear-gradient(135deg, #fff8e7 0%, #ffe4b5 50%, #ffd700 100%);
+    --bg-panel: rgba(139, 69, 19, 0.1);
+    --bg-card: rgba(139, 69, 19, 0.15);
+    --bg-card-hover: rgba(139, 69, 19, 0.25);
+    --text-primary: #5d4e37;
+    --text-secondary: #8b7355;
+    --text-accent: #daa520;
+}
+
+body.theme-golden .game-header {
+    background: linear-gradient(180deg, rgba(255, 215, 0, 0.4) 0%, transparent 100%);
+}
+
+body.theme-golden .game-title {
+    color: #8b4513;
+    text-shadow: 
+        0 0 10px #ffd700,
+        0 0 20px #ffd700,
+        0 0 30px #daa520,
+        3px 3px 0 #8b4513;
+}
+
+body.theme-golden .subtitle {
+    color: #8b4513;
+}
+
+body.theme-golden .snowflake {
+    color: rgba(255, 215, 0, 0.6);
+}
+
+body.theme-golden .cookie-panel {
+    background: linear-gradient(180deg, 
+        rgba(255, 215, 0, 0.2) 0%, 
+        rgba(218, 165, 32, 0.1) 100%);
+}
+
+body.theme-golden .autoclickers-panel {
+    background: linear-gradient(180deg, 
+        rgba(218, 165, 32, 0.1) 0%, 
+        rgba(255, 215, 0, 0.2) 100%);
+}
+
+body.theme-golden .light {
+    opacity: 0.3;
+}
+
+/* =========================================
+   Save Indicator Animation
+   ========================================= */
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(20px); }
+    20% { opacity: 1; transform: translateY(0); }
+    80% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-20px); }
+}
+
+/* =========================================
+   Unlock Notification Animation
+   ========================================= */
+
+@keyframes slideDown {
+    0% { opacity: 0; transform: translateX(-50%) translateY(-50px); }
+    15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+}
+
+.unlock-notification {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.unlock-icon {
+    font-size: 2rem;
+}
+
+/* =========================================
+   Bonus Active Indicator
+   ========================================= */
+
+.bonus-active .multiplier-display {
+    background: linear-gradient(135deg, #ffd700 0%, #ff6b6b 100%);
+    animation: pulse-bonus 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-bonus {
+    0% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+    100% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
 }

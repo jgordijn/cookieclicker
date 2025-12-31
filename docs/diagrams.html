@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Clicker - Documentation Diagrams</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #8B4513;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #8B4513;
+            margin-top: 40px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+        .description {
+            background: #fff8dc;
+            padding: 15px;
+            border-left: 4px solid #8B4513;
+            margin: 10px 0;
+        }
+        @media print {
+            body { background: white; }
+            .diagram-container { box-shadow: none; border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Cookie Clicker - Documentation Diagrams</h1>
+    
+    <h2>1. Activity Diagram - Game Flow</h2>
+    <p class="description">This diagram shows the main game flow and user interactions, including initialization, game loop, and all user actions.</p>
+    
+    <div class="diagram-container">
+        <pre class="mermaid">
+flowchart TD
+    subgraph Init["Game Initialization"]
+        A[Page Load] --> B{Saved Game Exists?}
+        B -->|Yes| C[Load Save Data]
+        B -->|No| D[Initialize New Game]
+        C --> E[Restore Game State]
+        D --> E
+        E --> F[Initialize UI]
+        F --> G[Start Game Loop]
+        G --> H[Start Auto-Save Timer]
+        H --> I[Start Golden Cookie Timer]
+    end
+
+    subgraph GameLoop["Game Loop (100ms tick)"]
+        I --> J[Calculate PPS]
+        J --> K[Add Points from Autoclickers]
+        K --> L{Bonus Active?}
+        L -->|Yes| M{Bonus Expired?}
+        M -->|Yes| N[Deactivate Bonus]
+        M -->|No| O[Keep Bonus]
+        L -->|No| O
+        N --> P[Update UI]
+        O --> P
+        P --> J
+    end
+
+    subgraph UserActions["User Actions"]
+        Q[Click Cookie] --> R[Calculate Click Value]
+        R --> S[Add Points]
+        S --> T[Show Click Animation]
+        T --> U[Show Floating Number]
+        U --> V[Update Display]
+
+        W[Buy Autoclicker] --> X{Can Afford?}
+        X -->|Yes| Y[Deduct Points]
+        Y --> Z[Add Autoclicker]
+        Z --> AA[Update Price]
+        AA --> AB[Check Upgrade Unlocks]
+        AB --> AC[Update UI]
+        X -->|No| AD[Show Disabled]
+
+        AE[Buy Upgrade] --> AF{Unlocked & Affordable?}
+        AF -->|Yes| AG[Deduct Points]
+        AG --> AH[Mark as Purchased]
+        AH --> AI[Apply Effect]
+        AI --> AJ[Update UI]
+        AF -->|No| AK[Cannot Purchase]
+
+        AL[Click Golden Cookie] --> AM[Activate 5x Bonus]
+        AM --> AN[Set 30s Timer]
+        AN --> AO[Schedule Next Spawn]
+        AO --> AP[Update UI]
+    end
+
+    subgraph Persistence["Auto-Save (30s interval)"]
+        BD[Timer Tick] --> BE[Serialize Game State]
+        BE --> BF[Save to localStorage]
+        BF --> BG[Show Save Indicator]
+    end
+
+    subgraph GoldenCookie["Golden Cookie Cycle"]
+        BH[Wait 60-180s] --> BI[Spawn Golden Cookie]
+        BI --> BJ[Show for 10s]
+        BJ --> BK{Clicked?}
+        BK -->|Yes| BL[Award Bonus]
+        BK -->|No| BM[Despawn]
+        BL --> BH
+        BM --> BH
+    end
+        </pre>
+    </div>
+
+    <h2>2. Class Diagram - Architecture</h2>
+    <p class="description">This diagram shows all JavaScript classes and their relationships, including properties, methods, and dependencies.</p>
+    
+    <div class="diagram-container">
+        <pre class="mermaid">
+classDiagram
+    direction TB
+
+    class main {
+        &lt;&lt;module&gt;&gt;
+        +init()
+    }
+
+    class Game {
+        -points: number
+        -totalPointsEarned: number
+        -baseClickValue: number
+        -clickBonus: number
+        -clickMultiplier: number
+        -autoclickers: Object
+        -autoclickerMultipliers: Object
+        -purchasedUpgrades: Set
+        -bonusMultiplier: number
+        -bonusEndTime: number
+        +start()
+        +stop()
+        +tick()
+        +addPoints(amount)
+        +spendPoints(amount): boolean
+        +getClickValue(): number
+        +click(): number
+        +getTotalPPS(): number
+        +buyAutoclicker(id): boolean
+        +buyUpgrade(id): boolean
+        +activateBonus(multiplier, duration)
+        +toJSON(): Object
+        +fromJSON(data)
+        +reset()
+    }
+
+    class Cookie {
+        -element: HTMLElement
+        -onClick: Function
+        -isAnimating: boolean
+        +bindEvents()
+        +handleClick(event)
+        +animateClick()
+        +createParticle(x, y, value)
+    }
+
+    class GoldenCookie {
+        -element: HTMLElement
+        -onCollect: Function
+        -MIN_SPAWN_DELAY: number
+        -MAX_SPAWN_DELAY: number
+        -VISIBLE_DURATION: number
+        -isVisible: boolean
+        +start()
+        +stop()
+        +scheduleNextSpawn()
+        +spawn()
+        +show()
+        +hide()
+        +collect()
+    }
+
+    class ThemeManager {
+        -getGameState: Function
+        -activeTheme: string
+        -unlockedThemes: Set
+        +getThemes(): Array
+        +getActiveTheme(): string
+        +isThemeUnlocked(themeId): boolean
+        +checkUnlocks(): Array
+        +setTheme(themeId): boolean
+        +applyTheme(newTheme, oldTheme)
+        +toJSON(): Object
+        +fromJSON(data)
+        +reset()
+    }
+
+    class Storage {
+        -getState: Function
+        -loadState: Function
+        -autoSaveTimer: number
+        +startAutoSave()
+        +stopAutoSave()
+        +save(): boolean
+        +load(): boolean
+        +isValidSaveData(data): boolean
+        +migrate(data): Object
+        +hasSaveData(): boolean
+        +deleteSave()
+        +reset(confirmed): boolean
+    }
+
+    class UI {
+        -game: Game
+        -themeManager: ThemeManager
+        -elements: Object
+        +init()
+        +update()
+        +updateStats()
+        +renderAutoclickers()
+        +updateAutoclickers()
+        +renderUpgrades()
+        +updateUpgrades()
+        +updateThemes()
+        +updateBonus()
+        +showSaveIndicator()
+        +showThemeUnlock(theme)
+        +confirmReset(): boolean
+    }
+
+    class autoclickers {
+        &lt;&lt;module&gt;&gt;
+        +AUTOCLICKER_DATA: Array
+        +PRICE_MULTIPLIER: number
+    }
+
+    class upgrades {
+        &lt;&lt;module&gt;&gt;
+        +UPGRADE_DATA: Array
+    }
+
+    class utils {
+        &lt;&lt;module&gt;&gt;
+        +formatNumber(num): string
+        +formatNumberWithCommas(num): string
+        +formatPPS(pps): string
+        +debounce(func, wait): Function
+        +randomInt(min, max): number
+    }
+
+    main --> Game : creates
+    main --> Cookie : creates
+    main --> GoldenCookie : creates
+    main --> ThemeManager : creates
+    main --> Storage : creates
+    main --> UI : creates
+
+    Game --> autoclickers : uses
+    Game --> upgrades : uses
+    GoldenCookie --> utils : uses
+    UI --> Game : references
+    UI --> ThemeManager : references
+    UI --> autoclickers : uses
+    UI --> upgrades : uses
+    UI --> utils : uses
+    Storage --> Game : serializes
+    Storage --> ThemeManager : serializes
+        </pre>
+    </div>
+
+    <h2>3. Data Flow Diagram</h2>
+    <p class="description">Shows how user input flows through the game logic to persistence and display.</p>
+    
+    <div class="diagram-container">
+        <pre class="mermaid">
+flowchart LR
+    subgraph UserInput
+        A[Click Cookie]
+        B[Buy Autoclicker]
+        C[Buy Upgrade]
+        D[Click Golden Cookie]
+        E[Change Theme]
+    end
+
+    subgraph GameLogic
+        G[Game]
+        T[ThemeManager]
+    end
+
+    subgraph Persistence
+        S[Storage]
+        L[(localStorage)]
+    end
+
+    subgraph Display
+        U[UI]
+        DOM[DOM Elements]
+    end
+
+    A --> G
+    B --> G
+    C --> G
+    D --> G
+    E --> T
+
+    G --> U
+    T --> U
+    U --> DOM
+
+    G --> S
+    T --> S
+    S <--> L
+        </pre>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            }
+        });
+    </script>
+</body>
+</html>

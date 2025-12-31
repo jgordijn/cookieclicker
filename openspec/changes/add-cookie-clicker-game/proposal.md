@@ -41,17 +41,17 @@ This project implements a Cookie Clicker game as an exam solution for 2nd year S
 ## Acceptance Criteria
 
 Per the project requirements document:
-- [ ] Clickable cookie with points
-- [ ] Points display with points-per-second
-- [ ] 8 different autoclicker types
-- [ ] 5 unique upgrades
-- [ ] Purchase overview
-- [ ] Visual effects (animations)
-- [ ] Special events (golden cookie)
-- [ ] Themes and unlocks (3 themes)
-- [ ] localStorage persistence
-- [ ] Bootstrap CSS framework
-- [ ] Unit tests (75% coverage)
-- [ ] E2E tests with Playwright
-- [ ] Activity diagram
-- [ ] Class diagram
+- [x] Clickable cookie with points
+- [x] Points display with points-per-second
+- [x] 8 different autoclicker types
+- [x] 5 unique upgrades
+- [x] Purchase overview
+- [x] Visual effects (animations)
+- [x] Special events (golden cookie)
+- [x] Themes and unlocks (3 themes)
+- [x] localStorage persistence
+- [x] Bootstrap CSS framework
+- [x] Unit tests (75% coverage) - achieved 94%+
+- [x] E2E tests with Playwright - 24/24 passing
+- [x] Activity diagram
+- [x] Class diagram

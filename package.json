@@ -1,0 +1,22 @@
+{
+  "name": "cookie-clicker-christmas",
+  "version": "1.0.0",
+  "description": "Cookie Clicker - Christmas Edition",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
+    "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "start": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "@playwright/test": "^1.40.0"
+  },
+  "keywords": ["cookie-clicker", "game", "javascript"],
+  "author": "",
+  "license": "MIT"
+}
