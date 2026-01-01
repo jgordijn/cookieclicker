@@ -27,7 +27,9 @@ export class UI {
             themeButtons: document.querySelectorAll('.theme-btn'),
             saveButton: document.querySelector('.btn-save'),
             resetButton: document.querySelector('.btn-reset'),
-            goldenCookie: document.getElementById('goldenCookie')
+            goldenCookie: document.getElementById('goldenCookie'),
+            footer: document.querySelector('.game-footer'),
+            footerToggle: document.querySelector('.footer-toggle')
         };
         
         // Callbacks
@@ -46,6 +48,7 @@ export class UI {
         this.renderUpgrades();
         this.bindThemeButtons();
         this.bindControlButtons();
+        this.bindFooterToggle();
         this.update();
     }
     
@@ -266,14 +269,39 @@ export class UI {
                 if (this.onSave) this.onSave();
             });
         }
-        
+
         if (this.elements.resetButton) {
             this.elements.resetButton.addEventListener('click', () => {
                 if (this.onReset) this.onReset();
             });
         }
     }
-    
+
+    /**
+     * Binds footer toggle button for mobile collapsible footer
+     */
+    bindFooterToggle() {
+        if (!this.elements.footerToggle || !this.elements.footer) return;
+
+        // Restore saved state from localStorage
+        const isExpanded = localStorage.getItem('footerExpanded') === 'true';
+        if (isExpanded) {
+            this.elements.footer.classList.add('expanded');
+            this.elements.footerToggle.setAttribute('aria-expanded', 'true');
+        }
+
+        this.elements.footerToggle.addEventListener('click', () => {
+            const footer = this.elements.footer;
+            const isCurrentlyExpanded = footer.classList.contains('expanded');
+
+            footer.classList.toggle('expanded');
+            this.elements.footerToggle.setAttribute('aria-expanded', !isCurrentlyExpanded);
+
+            // Save state to localStorage
+            localStorage.setItem('footerExpanded', !isCurrentlyExpanded);
+        });
+    }
+
     /**
      * Updates the bonus indicator display
      */

@@ -779,6 +779,11 @@ main.container-fluid {
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
 }
 
+/* Footer Toggle Button - Hidden on desktop */
+.footer-toggle {
+    display: none;
+}
+
 /* =========================================
    Click Particles
    ========================================= */
@@ -848,39 +853,90 @@ main.container-fluid {
     .game-title {
         font-size: 2rem;
     }
-    
+
     .subtitle {
         font-size: 1rem;
     }
-    
+
     .cookie-count span:first-child {
         font-size: 2.5rem;
     }
-    
+
     .cookie {
         width: 150px;
         height: 150px;
     }
-    
+
     .cookie-face {
         font-size: 120px;
     }
-    
+
     .santa-hat {
         font-size: 45px;
         top: -25px;
     }
-    
+
+    /* Collapsible Footer on Mobile */
+    .game-footer {
+        padding: 0;
+    }
+
+    .game-footer .container {
+        padding: 0;
+    }
+
+    .footer-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: rgba(0, 0, 0, 0.4);
+        border: none;
+        border-top: 1px solid rgba(255, 215, 0, 0.3);
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .footer-toggle:hover {
+        background: rgba(0, 0, 0, 0.5);
+        color: var(--text-primary);
+    }
+
+    .footer-toggle-icon {
+        transition: transform 0.3s ease;
+    }
+
+    .game-footer.expanded .footer-toggle-icon {
+        transform: rotate(180deg);
+    }
+
     .footer-content {
         flex-direction: column;
         text-align: center;
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1rem;
+        opacity: 0;
+        transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
     }
-    
+
+    .game-footer.expanded .footer-content {
+        max-height: 200px;
+        opacity: 1;
+        padding: 1rem;
+    }
+
     .theme-switcher {
         flex-wrap: wrap;
         justify-content: center;
     }
-    
+
     .christmas-lights .light {
         width: 10px;
         height: 18px;
